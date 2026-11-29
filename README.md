@@ -1,0 +1,73 @@
+# minorun-blog-skill
+
+技術ブログを書くときの構成・文章・図の型を、Claude Code などの AI エージェントに読ませるスキルにまとめたものです。Qiita を中心に、Zenn や note、会社のブログにも使えます。
+
+AI にブログを書かせると、太字の箇条書きや決め台詞が並んだ、情報量ばかりの記事になりがちです。作者の [@minorun365](https://x.com/minorun365) が自分の記事を書くなかでエージェントへ繰り返し伝えてきた直し方を、規則と検査スクリプトにしました。
+
+![AIに任せた下書きと、このスキルで書いた見本の比較](examples/preview.png)
+
+## 中身
+
+| 場所 | 内容 |
+|---|---|
+| `skills/minorun-blog/SKILL.md` | 依頼から公開までの進め方、冒頭・段落・強調・リンクの作法、書いたあとの検査 |
+| `references/story.md` | 書く前の筋書き、話の流れの11項目、記事の種類ごとの骨格 |
+| `references/voice.md` | タイトルの型、語り口、説明の技法 |
+| `references/ai-smell.md` | AI が書いた文に見える語・文・見出し・構成と、その直し方 |
+| `references/figures.md` | 図を置くかどうかの判断、情報量、配色、余白の検査 |
+| `references/qiita.md` | Qiita の記法とリンクカード、スマホでの行数の基準 |
+| `scripts/` | 記事と図を測る検査スクリプト |
+| `examples/` | 見本の記事と図。`broken` は検査が反応することを確かめるために、わざと崩した版 |
+
+見本の記事に出てくる CLI と数字は、説明のために作った架空のものです。
+
+## 入れ方
+
+Claude デスクトップアプリの「Code」タブか Claude Code で、この URL を渡して頼むだけです。
+
+> https://github.com/minorun365/minorun-blog-skill のスキルを入れて
+
+入れ終わったら新しいセッションを始め、「先週試した新機能を Qiita の記事にまとめて」のように頼めば使えます。新しい版が出たときは「minorun-blog-skill を最新にして」で更新できます。
+
+## インストールを頼まれた Claude へ
+
+この節は Claude が読むための手順です。自分で入れる場合も、この順に進められます。
+
+1. リポジトリを `~/.claude/skill-repos/minorun-blog-skill` へ置く。無ければ `git clone` し、あれば `git pull` する
+2. `skills/minorun-blog` を `~/.claude/skills/` へコピーする。同じ名前があれば上書きする
+3. Python 3 が入っているか確かめる。記事の検査4本は、Python 3 だけで動く
+4. 図も描く場合は、Node.js と Google Chrome があるか確かめ、`npm i -g puppeteer-core` を入れる。図の検査と撮影は `NODE_PATH="$(npm root -g)"` を付けて実行する
+5. 結果は、コマンドを見せずに、何が使えるようになったかと頼み方の例を平易な言葉で伝える
+
+ブログを書くたびに読み込ませたいときは、プロジェクトの `CLAUDE.md` に「ブログは minorun-blog スキルを読んでから書く」と1行足す。ユーザーの設定ファイルを書き換える操作が権限の都合で止められたら、回避せず、足す内容を示して本人に足してもらう。
+
+## 検査スクリプト
+
+記事を書き換えるたびに、次の4本を流します。
+
+```bash
+cd ~/.claude/skills/minorun-blog
+python3 scripts/check-phrases.py article.md   # AI が書いた文に出やすい語と形
+python3 scripts/check-density.py article.md   # 段落・文・節の量（多すぎと少なすぎ）
+python3 scripts/check-commas.py article.md    # 読点の打ちすぎと詰まり
+python3 scripts/check-story.py article.md     # 筋の崩れ（警告だけ）
+```
+
+図は HTML で組み、余白と隙間を測ってから画像に撮ります。
+
+```bash
+export NODE_PATH="$(npm root -g)"
+node scripts/check-figure-boxes.cjs figures.html    # 箱の中の文字と縁の余白
+node scripts/check-figure-gaps.cjs figures.html     # 文字と、矢印や線の隙間
+node scripts/shot-figures.cjs figures.html img      # 図を1つずつ PNG に撮る
+```
+
+段落の長さは、スマホで1行25字の画面を既定にしています。媒体に合わせて `--line` で変えられます。
+
+## 自分の文体で使う
+
+`references/voice.md` は作者個人の語り口です。自分の記事に使うときは、手で書いた記事を10本ほどエージェントに読ませて、このファイルを自分の文体に書き換えてもらってください。手順はファイルの最後にあります。構成・AI が書いた文の直し方・図・検査は、そのまま使えます。
+
+## License
+
+Apache License 2.0. Copyright 2026 Minoru Onda
