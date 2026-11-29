@@ -3,49 +3,73 @@
 <head><meta charset="utf-8"><title>崩した版と見本の比較</title>
 <style>
 body{margin:0;background:#fff;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#0c3a52}
-.figure{width:1400px;box-sizing:border-box;padding:48px;display:flex;gap:48px;align-items:stretch;background:#effbfd}
-.col{flex:1;display:flex;flex-direction:column;gap:20px}
-.tag{align-self:flex-start;font-size:22px;font-weight:700;padding:8px 22px;border-radius:999px;background:#e6eef2;color:#3d6272}
+.figure{box-sizing:border-box;background:#effbfd}
+.tag{align-self:flex-start;font-weight:800;border-radius:999px;background:#e6eef2;color:#3d6272}
 .tag.deep{background:linear-gradient(135deg,#1d6fd8,#0b8fc4 55%,#0891b2);color:#fff}
-.page{flex:1;background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(8,100,127,.18);padding:36px 40px;font-size:21px;line-height:1.75;color:#333}
-.page h1{font-size:28px;line-height:1.4;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid #ddd;color:#222}
-.page p{margin:0 0 16px}
-.page ul{margin:0 0 16px;padding-left:1.3em}
-.page code{background:#eee;border-radius:4px;padding:1px 6px;font-size:18px}
-.card{border:1px solid #ddd;border-radius:8px;padding:12px 16px;font-size:17px;color:#666;margin:0 0 10px}
-.shot{height:150px;border-radius:10px;background:#effbfd;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px}
-.shot i{width:22px;height:32px;border-radius:5px;background:#fff;box-shadow:0 3px 9px rgba(8,100,127,.18)}
-.shot i.pick{background:linear-gradient(135deg,#1d6fd8,#0891b2)}
+.page{background:#fff;border-radius:22px;box-shadow:0 6px 18px rgba(8,100,127,.18);color:#333}
+.page h1{line-height:1.4;margin:0 0 .5em;padding-bottom:.3em;border-bottom:1px solid #ddd;color:#222}
+.page p{margin:0 0 .8em}
+.page p:last-child,.page img:last-child{margin-bottom:0}
+.page ul{margin:0;padding-left:1.3em}
+.page img{display:block;width:100%;height:auto;margin:.2em 0 .9em}
+.card{border:1px solid #ddd;border-radius:8px;color:#666;margin:0 0 .8em}
+/* PC：横並び */
+#preview{width:1400px;padding:48px;display:flex;gap:48px;align-items:stretch}
+#preview .col{flex:1;display:flex;flex-direction:column;gap:20px;min-width:0}
+#preview .tag{font-size:24px;padding:8px 24px}
+#preview .page{flex:1;padding:36px 40px;font-size:22px;line-height:1.75}
+#preview .page h1{font-size:29px}
+#preview .card{padding:12px 16px;font-size:18px}
+/* スマホ：縦積みで、文字を大きく */
+#preview-sp{width:800px;padding:40px;display:flex;flex-direction:column;gap:22px}
+#preview-sp .tag{font-size:32px;padding:10px 30px}
+#preview-sp .page{padding:40px 44px;font-size:32px;line-height:1.7}
+#preview-sp .page h1{font-size:40px}
+#preview-sp .gap{height:18px}
 </style></head>
 <body>
 <div class="figure" id="preview">
   <div class="col">
     <div class="tag">AIに任せた下書き</div>
     <div class="page">
-      <h1>🚀 はじめに</h1>
-      <p>本記事では、積ん読を管理するCLIツール「tsundoku」についてご紹介します。本ツールを活用することで、積ん読の消化を劇的に効率化することができます。</p>
-      <div class="card">github.com/example/tsundoku-cli</div>
-      <div class="card">example.com/tsundoku/docs</div>
-      <h1>📚 積ん読が減らない、その正体</h1>
+      <h1>🎣 はじめに</h1>
+      <p>本記事では、ヘラブナ釣りの魅力についてご紹介します。本記事を読むことで、ヘラブナ釣りの奥深さを余すところなく理解することができます。</p>
+      <div class="card">daiwa.com/jp/beginner/place/herabuna_uki</div>
+      <div class="card">honda.co.jp/fishing/enjoy/season/…</div>
+      <h1>🐟 ヘラブナ釣りが楽しい、その理由</h1>
       <ul>
-        <li><b>選択肢の多さ</b>: 100冊から選ぶのは困難です</li>
-        <li><b>優先度の不在</b>: どれも同じに見えます</li>
-        <li><b>達成感の欠如</b>: 厚い本ばかりでは続きません</li>
+        <li><b>ウキの奥深さ</b>: 1目盛りの変化を読み解きます</li>
+        <li><b>エサの多様性</b>: ダンゴの配合は無限大です</li>
+        <li><b>手軽さ</b>: 公園の池で始められます</li>
       </ul>
-      <p><code>tsundoku add</code> で本を登録し、<code>tsundoku today</code> で今日の1冊を表示します。</p>
     </div>
   </div>
   <div class="col">
     <div class="tag deep">このスキルで書いた見本</div>
     <div class="page">
-      <h1>技術書の積ん読が増えていませんか？</h1>
-      <p>セールのたびに技術書を買って、気づけば本棚が積ん読だらけになっていませんか。私は先月数えてみたら、ついに100冊を超えていました。</p>
-      <p>そこで、毎朝1冊だけ「今日はこれを読もう」と教えてくれるCLIを作りました。</p>
-      <div class="card">github.com/example/tsundoku-cli</div>
-      <h1>なぜ積ん読は減らないのか</h1>
-      <p>私の場合は読む時間が無いわけではありませんでした。本棚の前で「どれから読もう」と迷っているうちに、朝の30分が終わってしまうんです。</p>
-      <div class="shot"><i></i><i></i><i></i><i></i><i class="pick"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>ウキで水の中を見る釣り</h1>
+      <p>ヘラブナは池の底のほうでエサを吸い込んで食べます。釣り人からは見えないので、水面に立てたウキがその様子を教えてくれます。</p>
+      <img src="sample/img/fig1.png" alt="">
     </div>
+  </div>
+</div>
+
+<div class="figure" id="preview-sp">
+  <div class="tag">AIに任せた下書き</div>
+  <div class="page">
+    <h1>🎣 はじめに</h1>
+    <p>本記事では、ヘラブナ釣りの魅力についてご紹介します。本記事を読むことで、奥深さを余すところなく理解することができます。</p>
+    <ul>
+      <li><b>ウキの奥深さ</b>: 読み解きます</li>
+      <li><b>手軽さ</b>: 始められます</li>
+    </ul>
+  </div>
+  <div class="gap"></div>
+  <div class="tag deep">このスキルで書いた見本</div>
+  <div class="page">
+    <h1>ウキで水の中を見る釣り</h1>
+    <p>ヘラブナは池の底でエサを吸い込みます。見えない水の中の様子は、水面のウキが教えてくれます。</p>
+    <img src="sample/img/fig1.png" alt="">
   </div>
 </div>
 </body>

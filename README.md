@@ -4,7 +4,10 @@
 
 AI にブログを書かせると、太字の箇条書きや決め台詞が並んだ、情報量ばかりの記事になりがちです。作者の [@minorun365](https://x.com/minorun365) が自分の記事を書くなかでエージェントへ繰り返し伝えてきた直し方を、規則と検査スクリプトにしました。
 
-![AIに任せた下書きと、このスキルで書いた見本の比較](examples/preview.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/minorun365/minorun-blog-skill/main/examples/preview-sp.png">
+  <img src="examples/preview.png" alt="AIに任せた下書きと、このスキルで書いた見本の比較">
+</picture>
 
 ## 中身
 
@@ -19,7 +22,7 @@ AI にブログを書かせると、太字の箇条書きや決め台詞が並�
 | `scripts/` | 記事と図を測る検査スクリプト |
 | `examples/` | 見本の記事と図。`broken` は検査が反応することを確かめるために、わざと崩した版 |
 
-見本の記事に出てくる CLI と数字は、説明のために作った架空のものです。
+見本は、作者が公園の池でヘラブナを釣った記録から書いた記事の一部です。場所と日付は伏せています。
 
 ## 入れ方
 
@@ -59,6 +62,7 @@ python3 scripts/check-story.py article.md     # 筋の崩れ（警告だけ）
 export NODE_PATH="$(npm root -g)"
 node scripts/check-figure-boxes.cjs figures.html    # 箱の中の文字と縁の余白
 node scripts/check-figure-gaps.cjs figures.html     # 文字と、矢印や線の隙間
+node scripts/check-figure-text.cjs figures.html     # スマホで縮んだときの文字の大きさ
 node scripts/shot-figures.cjs figures.html img      # 図を1つずつ PNG に撮る
 ```
 
