@@ -2,14 +2,14 @@
 
 技術ブログを書くときの構成・文章・図の型を、Claude Code などの AI エージェントに読ませるスキルにまとめたものです。Qiita を中心に、Zenn や note、会社のブログにも使えます。
 
-AI にブログを書かせると、太字の箇条書きや決め台詞が並んだ、情報量ばかりの記事になりがちです。作者の [@minorun365](https://x.com/minorun365) が自分の記事を書くなかでエージェントへ繰り返し伝えてきた直し方を、規則と検査スクリプトにしました。
+AI にブログを書かせると、太字の箇条書きや決め台詞が並び、情報を詰め込んだだけの記事になることが多いです。作者の [@minorun365](https://x.com/minorun365) が自分の記事を書きながらエージェントに何度も出してきた指示を、規則と検査スクリプトにまとめました。
 
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/minorun365/minorun-blog-skill/main/examples/preview-sp.png">
   <img src="examples/preview.png" alt="AIに任せた下書きと、このスキルで書いた見本の比較">
 </picture>
 
-## 中身
+## ファイル構成
 
 | 場所 | 内容 |
 |---|---|
@@ -20,17 +20,17 @@ AI にブログを書かせると、太字の箇条書きや決め台詞が並�
 | `references/figures.md` | 図を置くかどうかの判断、情報量、配色、余白の検査 |
 | `references/qiita.md` | Qiita の記法とリンクカード、スマホでの行数の基準 |
 | `scripts/` | 記事と図を測る検査スクリプト |
-| `examples/` | 見本の記事と図。`broken` は検査が反応することを確かめるために、わざと崩した版 |
+| `examples/` | 見本の記事と図。`broken` は検査が反応するかを確認するための、わざと崩した記事 |
 
 見本は、作者が公園の池でヘラブナを釣った記録から書いた記事の一部です。場所と日付は伏せています。
 
-## 入れ方
+## インストール
 
-Claude デスクトップアプリの「Code」タブか Claude Code で、この URL を渡して頼むだけです。
+Claude デスクトップアプリの「Code」タブか Claude Code で、この URL を渡して頼めばインストールできます。
 
 > https://github.com/minorun365/minorun-blog-skill のスキルを入れて
 
-入れ終わったら新しいセッションを始め、「先週試した新機能を Qiita の記事にまとめて」のように頼めば使えます。新しい版が出たときは「minorun-blog-skill を最新にして」で更新できます。
+入れ終わったら新しいセッションを始め、「先週試した新機能を Qiita の記事にまとめて」のように頼めば使えます。新しいバージョンが出たときは「minorun-blog-skill を最新にして」で更新できます。
 
 ## インストールを頼まれた Claude へ
 
@@ -38,15 +38,15 @@ Claude デスクトップアプリの「Code」タブか Claude Code で、こ�
 
 1. リポジトリを `~/.claude/skill-repos/minorun-blog-skill` へ置く。無ければ `git clone` し、あれば `git pull` する
 2. `skills/minorun-blog` を `~/.claude/skills/` へコピーする。同じ名前があれば上書きする
-3. Python 3 が入っているか確かめる。記事の検査4本は、Python 3 だけで動く
-4. 図も描く場合は、Node.js と Google Chrome があるか確かめ、`npm i -g puppeteer-core` を入れる。図の検査と撮影は `NODE_PATH="$(npm root -g)"` を付けて実行する
+3. Python 3 が入っているか確認する。記事の検査4本は Python 3 だけで動く
+4. 図も描く場合は、Node.js と Google Chrome があるか確認し、`npm i -g puppeteer-core` を入れる。図の検査と撮影は `NODE_PATH="$(npm root -g)"` を付けて実行する
 5. 結果は、コマンドを見せずに、何が使えるようになったかと頼み方の例を平易な言葉で伝える
 
 ブログを書くたびに読み込ませたいときは、プロジェクトの `CLAUDE.md` に「ブログは minorun-blog スキルを読んでから書く」と1行足す。ユーザーの設定ファイルを書き換える操作が権限の都合で止められたら、回避せず、足す内容を示して本人に足してもらう。
 
 ## 検査スクリプト
 
-記事を書き換えるたびに、次の4本を流します。
+記事を書き換えるたびに、次の4本を実行します。
 
 ```bash
 cd ~/.claude/skills/minorun-blog
@@ -66,9 +66,9 @@ node scripts/check-figure-text.cjs figures.html     # スマホで縮んだと�
 node scripts/shot-figures.cjs figures.html img      # 図を1つずつ PNG に撮る
 ```
 
-段落の長さは、スマホで1行25字の画面を既定にしています。媒体に合わせて `--line` で変えられます。
+段落の長さは、スマホで1行25字の画面を基準にしています。媒体に合わせて `--line` オプションで変更できます。
 
-## 自分の文体で使う
+## 文体のカスタマイズ
 
 `references/voice.md` は作者個人の語り口です。自分の記事に使うときは、手で書いた記事を10本ほどエージェントに読ませて、このファイルを自分の文体に書き換えてもらってください。手順はファイルの最後にあります。構成・AI が書いた文の直し方・図・検査は、そのまま使えます。
 
