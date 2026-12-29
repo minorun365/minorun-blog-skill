@@ -25,7 +25,7 @@
 
 ## 配色と文字
 
-既定の配色は次のとおり。見本は `examples/sample/figures.html` にあり、見えない水の中を描いた断面図と、同じウキを3回描いて目盛りの出方だけを変えた図の2枚が入っている。
+既定の配色は次のとおり。見本は[リポジトリの figures.html](https://github.com/minorun365/minorun-blog-skill/blob/main/examples/sample/figures.html) にあり、見えない水の中を描いた断面図と、同じウキを3回描いて目盛りの出方だけを変えた図の2枚が入っている。
 
 | 要素 | 色 |
 |---|---|

@@ -1,6 +1,6 @@
 # minorun-blog-skill
 
-技術ブログを書くときの構成・文章・図の型を、Claude Code などの AI エージェントに読ませるスキルにまとめたものです。Qiita を中心に、Zenn や note、会社のブログにも使えます。
+技術ブログを書くときの構成・文章・図の型をまとめたスキルです。Claude Code や Codex など、スキルに対応した AI エージェントで使えます。Qiita を中心に、Zenn や note、会社のブログにも使えます。
 
 AI にブログを書かせると、太字の箇条書きや決め台詞が並び、情報を詰め込んだだけの記事になることが多いです。作者の [@minorun365](https://x.com/minorun365) が自分の記事を書きながらエージェントに何度も出してきた指示を、規則と検査スクリプトにまとめました。
 
@@ -26,30 +26,34 @@ AI にブログを書かせると、太字の箇条書きや決め台詞が並�
 
 ## インストール
 
-Claude デスクトップアプリの「Code」タブか Claude Code で、この URL を渡して頼めばインストールできます。
+使っている AI エージェントに、この URL を渡して頼みます。
 
 > https://github.com/minorun365/minorun-blog-skill のスキルを入れて
 
-入れ終わったら新しいセッションを始め、「先週試した新機能を Qiita の記事にまとめて」のように頼めば使えます。新しいバージョンが出たときは「minorun-blog-skill を最新にして」で更新できます。
+自分で入れるときは、次のコマンドを実行します。Node.js 22.20 以降が必要です。
 
-## インストールを頼まれた Claude へ
+```bash
+npx skills add minorun365/minorun-blog-skill -g
+```
 
-この節は Claude が読むための手順です。自分で入れる場合も、この順に進められます。
+入れ終わったら新しいセッションを始め、「先週試した新機能を Qiita の記事にまとめて」のように頼めば使えます。新しいバージョンが出たときは「minorun-blog-skill を最新にして」と頼むか、同じコマンドをもう一度実行すると更新できます。`references/voice.md` を書き換えているときは、更新の前に控えておいてください。
 
-1. リポジトリを `~/.claude/skill-repos/minorun-blog-skill` へ置く。無ければ `git clone` し、あれば `git pull` する
-2. `skills/minorun-blog` を `~/.claude/skills/` へコピーする。同じ名前があれば上書きする
+### インストールを頼まれた AI エージェントへ
+
+1. 書き換えた `references/voice.md` があれば、先に別の場所へ控える。入れ直すと最初の内容に戻るため、入れたあとに書き戻す
+2. `npx -y skills add minorun365/minorun-blog-skill -g -y` を実行する。最新にするよう頼まれたときも同じ。Node.js が無いか古くて実行できないときは、リポジトリを `git clone` し、`skills/minorun-blog` を自分のスキルのフォルダへコピーする。Claude Code は `~/.claude/skills/`、Codex や Gemini CLI は `~/.agents/skills/` に入れる
 3. Python 3 が入っているか確認する。記事の検査4本は Python 3 だけで動く
 4. 図も描く場合は、Node.js と Google Chrome があるか確認し、`npm i -g puppeteer-core` を入れる。図の検査と撮影は `NODE_PATH="$(npm root -g)"` を付けて実行する
 5. 結果は、コマンドを見せずに、何が使えるようになったかと頼み方の例を平易な言葉で伝える
+6. 以前のバージョンで使っていた `~/.claude/skill-repos/minorun-blog-skill` があれば、不要になったことをユーザーに伝え、了承を得てから消す
 
-ブログを書くたびに読み込ませたいときは、プロジェクトの `CLAUDE.md` に「ブログは minorun-blog スキルを読んでから書く」と1行足す。ユーザーの設定ファイルを書き換える操作が権限の都合で止められたら、回避せず、足す内容を示して本人に足してもらう。
+ブログを書くたびに読み込ませたいときは、プロジェクトの `AGENTS.md`（Claude Code は `CLAUDE.md`）に「ブログは minorun-blog スキルを読んでから書く」と1行足す。ユーザーの設定ファイルを書き換える操作が権限の都合で止められたら、回避せず、足す内容を示して本人に足してもらう。
 
 ## 検査スクリプト
 
-記事を書き換えるたびに、次の4本を実行します。
+記事を書き換えるたびに、スキルのフォルダで次の4本を実行します。普段は AI エージェントが実行します。
 
 ```bash
-cd ~/.claude/skills/minorun-blog
 python3 scripts/check-phrases.py article.md   # AI が書いた文に出やすい語と形
 python3 scripts/check-density.py article.md   # 段落・文・節の量（多すぎと少なすぎ）
 python3 scripts/check-commas.py article.md    # 読点の打ちすぎと詰まり
