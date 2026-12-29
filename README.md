@@ -72,6 +72,12 @@ node scripts/shot-figures.cjs figures.html img      # 図を1つずつ PNG に�
 
 `references/voice.md` は作者個人の語り口です。自分の記事に使うときは、手で書いた記事を10本ほどエージェントに読ませて、このファイルを自分の文体に書き換えてもらってください。手順はファイルの最後にあります。構成・AI が書いた文の直し方・図・検査は、そのまま使えます。
 
+## 参考文献
+
+- [『AIが書く文章の読みにくさ 書き手なき時代の文章論』](https://techbookfest.org/product/inB6XNVwTuHRm3Mf6J0fgi)（晴 著、晴月文庫、技術書典21、2026年）
+
+  `references/ai-smell.md` の項目をまとめるときに参考にした本です。AI が書いた文章のどこが読みにくいのかを、例文を1つずつ見ながら考えていきます。AI と一緒に文章を書く人におすすめです。[BOOTH](https://haru-44.booth.pm/items/9191242) でも買えます。
+
 ## License
 
 Apache License 2.0. Copyright 2026 Minoru Onda
