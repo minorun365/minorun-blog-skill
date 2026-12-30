@@ -13,6 +13,7 @@
   4. 図・表・強調なしで、文字が --run 字より長く続く
   5. 次の章・節の予告
   6. 読点の入った見出し
+  7. 「難しいのは、〜です」のように後ろを強調する文が、続く3段落の中に2つ以上ある
 """
 import re
 import sys
@@ -31,6 +32,9 @@ SKIP_NUM = [
 ]
 PREVIEW = re.compile(r'(次の章|次章|次の節|次節|続く章)(では|で|から)')
 BOLD_LAST = re.compile(r'(\*\*[^*]+\*\*|<(b|strong)>[^<]+</(b|strong)>)[。！!]?\s*$')
+
+# 後ろを強調する文。1つなら普通の文なので、近い段落で続いたときだけ警告する
+EMPHASIS = re.compile(r'(?:^|(?<=。))[^。「」]{1,30}(?<!という)のは、[^。]{1,80}(?:です|でした|だ|だった|である)(?=。|$)')
 
 
 def heading_kind(text):
@@ -62,14 +66,17 @@ def check(path, run_limit, num_limit):
     in_code = False
     par, par_start = [], 0
     run, run_start = 0, 1
+    emphasis, par_no = [], 0             # 後ろを強調する文の（段落番号, 行, 文）
     prev = {}                            # 見出しレベル → (種類, 連続数, 最初の行)
 
     def flush(i):
-        nonlocal par, run, run_start
+        nonlocal par, run, run_start, par_no
         if not par:
             return
         text = ''.join(par)
         plain = re.sub(r'<[^>]+>|\*\*|\[\^[^\]]+\]', '', text)
+        par_no += 1
+        emphasis.extend((par_no, par_start, m.group(0)) for m in EMPHASIS.finditer(plain))
         n = count_nums(plain)
         if n >= num_limit:
             out.append(f'{par_start}: 数字が{n}個ある段落（{plain[:24]}…）。裏付けに要る1つを残し、比べる数字は表か図へ')
@@ -125,6 +132,11 @@ def check(path, run_limit, num_limit):
             par_start = i
         par.append(line.strip())
     flush(len(lines))
+    last = 0
+    for (n1, l1, t1), (n2, _, t2) in zip(emphasis, emphasis[1:]):
+        if n2 - n1 <= 2 and n1 > last:
+            out.append(f'{l1}: 「〜のは、〜です」の強調が近い段落で続く（{t1[:18]}…／{t2[:18]}…）。1つだけ残し、ほかは普通の順で書く')
+            last = n2
     return out
 
 
